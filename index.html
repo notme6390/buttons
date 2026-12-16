@@ -488,6 +488,50 @@
     .meta{ padding:18px; }
     .brand-name{ font-size:12.5px; }
   }
+
+  /* ============ 3D elements for every button ============
+     Each pill gets a real extruded side wall (stacked offset
+     shadows in its own colours, squashing flat when pressed via
+     --dy), the stage gives it perspective so it tilts and pops
+     toward your cursor, and its label floats above the face.
+     Themed 3D elements orbit each button on the canvas, passing
+     behind it at the top and in front at the bottom. */
+  .stage{ perspective:800px; perspective-origin:50% 40%; }
+  .t-carnage{ --depth:#8f0d16; --depth-dark:#3d0206; --glow:rgba(164,19,28,.45); }
+  .t-anti{ --depth:#cfc9b8; --depth-dark:#9a937c; --glow:rgba(90,85,70,.35); --inset:rgba(90,85,70,.28); --ring:rgba(23,24,29,.16); --labelsh:rgba(255,255,255,.65); }
+  .t-spidey{ --depth:#312e81; --depth-dark:#111827; --glow:rgba(29,78,216,.40); }
+  .t-electric{ --depth:#0b3a5c; --depth-dark:#04101f; --glow:rgba(14,165,233,.40); --ring:rgba(56,189,248,.65); }
+  .t-lava{ --depth:#29201c; --depth-dark:#0c0908; --glow:rgba(249,115,22,.40); }
+  .t-fire{ --depth:#b91c1c; --depth-dark:#7f1d1d; --glow:rgba(220,38,38,.45); }
+  .t-ice{ --depth:#7cc4ea; --depth-dark:#3d8fc2; --glow:rgba(2,132,199,.35); --inset:rgba(2,132,199,.25); --ring:rgba(255,255,255,.8); --labelsh:rgba(255,255,255,.7); }
+  .t-water{ --depth:#0369a1; --depth-dark:#0c3a5c; --glow:rgba(2,132,199,.45); --inset:rgba(8,47,73,.35); --ring:rgba(207,250,254,.65); }
+  .t-galaxy{ --depth:#3b1470; --depth-dark:#160838; --glow:rgba(124,58,237,.45); }
+  .t-slime{ --depth:#16a34a; --depth-dark:#0b6e32; --glow:rgba(22,163,74,.42); --inset:rgba(4,80,35,.30); --labelsh:rgba(255,255,255,.55); }
+  .t-honey{ --depth:#b45309; --depth-dark:#7c3a06; --glow:rgba(217,119,6,.44); --inset:rgba(120,53,4,.35); --ring:rgba(146,64,14,.4); --labelsh:rgba(255,255,255,.5); }
+  .t-ink{ --depth:#1b2350; --depth-dark:#05070f; --glow:rgba(17,22,46,.50); }
+  .card .stage .btn{
+    overflow:visible; transform-style:preserve-3d;
+    box-shadow:
+      0 calc(var(--dy,2.2px) * 1) 0 var(--depth,#333),
+      0 calc(var(--dy,2.2px) * 2) 0 var(--depth,#333),
+      0 calc(var(--dy,2.2px) * 3) 0 var(--depth-dark,#111),
+      0 calc(var(--dy,2.2px) * 4) 0 var(--depth-dark,#111),
+      0 calc(var(--dy,2.2px) * 5) 0 var(--depth-dark,#111),
+      0 30px 42px var(--glow,rgba(0,0,0,.4)),
+      inset 0 0 0 2px var(--ring,transparent),
+      inset 0 2px 3px rgba(255,255,255,.45),
+      inset 0 -12px 20px var(--inset,rgba(0,0,0,.38));
+  }
+  .card .stage .btn::before{ transform:translateZ(2px); }
+  .card .stage .btn::after{ transform:translateZ(8px); }
+  .card .stage .btn .label{
+    transform:translateZ(18px);
+    text-shadow:
+      0 1px 0 var(--labelsh,rgba(0,0,0,.32)),
+      0 2px 0 var(--labelsh,rgba(0,0,0,.32)),
+      0 3px 0 var(--labelsh,rgba(0,0,0,.32)),
+      0 6px 10px rgba(0,0,0,.30);
+  }
   @media (prefers-reduced-motion: reduce){
     .card,#themeToggle,#splashAll,.browse-btn,.code-btn,#previewClose{ transition:none; }
     .card:hover,#themeToggle:hover,#splashAll:hover,.browse-btn:hover,.code-btn:hover,#previewClose:hover{ transform:none; }
@@ -505,14 +549,14 @@
     <div class="hero-copy">
       <p class="eyebrow">Interactive collection · Live previews</p>
       <h1>Twelve buttons.<br><em>Twelve temperaments.</em></h1>
-      <p class="lede">Twelve live buttons. Play with them, preview fullscreen, or get the code.</p>
+      <p class="lede">Twelve live buttons with 3D depth — they tilt and pop as you play. Preview fullscreen, or get the code.</p>
       <div class="hero-actions">
         <button id="splashAll" type="button">Splash all</button>
         <a class="browse-btn" href="#grid">Browse buttons <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <div class="hero-stats" aria-label="Collection highlights">
-      <div><b>12</b><span>Live buttons</span></div>
+      <div><b>12</b><span>Live 3D buttons</span></div>
       <div><b>1</b><span>File per download</span></div>
       <div><b>2</b><span>Fingers supported</span></div>
     </div>
@@ -543,7 +587,7 @@ var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 var DEFS = [
   { type:"carnage", name:"Carnage", label:"CARNAGE", tag:"Tentacles",
-    blurb:"Venom-style tentacles in spiky red symbiote goo: small feelers while it idles, a fan of barbed tendrils reaching for your cursor, then ten strands latch on and wrap it under its angry eyes.",
+    blurb:"Venom-style tentacles in spiky red symbiote goo: small feelers while it idles, a fan of barbed tendrils reaching for your cursor, then ten strands latch on and wrap it under its jagged white symbiote eyes — vein cracks and a red slit pupil that snaps to you.",
     idle:"Feelers out, watching you.", near:"Red tendrils reaching…", grab:"Latched on. Drag slowly.", splash:"Strands flare — red splash." },
   { type:"anti", name:"Anti-Venom", label:"ANTI-VENOM", tag:"Tentacles",
     blurb:"Venom-style tentacles in white goo: small feelers while it idles, a fan of thin tendrils reaching for your cursor, then ten strands latch on and wrap it under its big black symbiote eyes.",
@@ -555,44 +599,44 @@ var DEFS = [
     blurb:"No tentacles — just electricity. Sparks crackle around it while it idles, electric waves flow out to your cursor as you near, and touching it sends a shockwave ring under its glowing eyes.",
     idle:"Sparks crackling…", near:"Electric waves reaching…", grab:"Charged. Drag.", splash:"Shockwave — sparks everywhere." },
   { type:"lava", name:"Lava", label:"LAVA", tag:"Hottest",
-    blurb:"Ember eyes, a molten cursor trail, and embers rising while it idles. It glows hotter and brighter the nearer your cursor gets. Tap to erupt.",
+    blurb:"Ember eyes, a molten cursor trail, and embers rising while it idles. It glows hotter and brighter the nearer your cursor gets. Tap to erupt. Molten rock chunks tumble around it in 3D.",
     idle:"Smouldering, eyes glowing.", near:"Glowing hotter…", grab:"Careful — it's hot. Drag.", splash:"Eruption!" },
   { type:"fire", name:"Fire", label:"FIRE", tag:"Flames",
-    blurb:"Living flames lick along its top edge and lean toward your cursor, growing taller and brighter the nearer you get. Tap to burst into flame.",
+    blurb:"Living flames lick along its top edge and lean toward your cursor, growing taller and brighter the nearer you get. Tap to burst into flame. Fireballs orbit it in 3D, tails trailing.",
     idle:"Flames flickering…", near:"Flames leaning to you…", grab:"Burning. Drag.", splash:"Flame burst!" },
   { type:"ice", name:"Ice / Frost", label:"FROST", tag:"Coldest",
-    blurb:"Frost-blue eyes follow your cursor, snowflakes trail behind it, and frost sparkles bloom over it as you near — no strands, no chains. Tap and it shatters.",
+    blurb:"Frost-blue eyes follow your cursor, snowflakes trail behind it, and frost sparkles bloom over it as you near — no strands, no chains. Tap and it shatters. Ice crystals tumble around it in 3D.",
     idle:"Frosty, watching you.", near:"Frost sparkling…", grab:"Frozen to you. Drag.", splash:"Shattered." },
   { type:"water", name:"Water", label:"WATER", tag:"Aquarium",
-    blurb:"Little fish swim inside it among rolling waves and rising bubbles. Come near and they gather to your cursor; tap for a 3D crown splash that sends them scattering.",
+    blurb:"Little fish swim inside it among rolling waves and rising bubbles. Come near and they gather to your cursor; tap for a 3D crown splash that sends them scattering. Glass water orbs orbit it in 3D.",
     idle:"Fish swimming inside…", near:"Fish gathering, ripples spreading…", grab:"Soaked. Drag.", splash:"Splash! Fish scatter!" },
   { type:"galaxy", name:"Galaxy", label:"GALAXY", tag:"Cosmic",
-    blurb:"Starry eyes and cosmic dust trailing your cursor — as dots, never strands. Come near and its stars get pulled into a gravity swirl around you.",
+    blurb:"Starry eyes and cosmic dust trailing your cursor — as dots, never strands. Come near and its stars get pulled into a gravity swirl around you. A ringed planet and its moons orbit it in 3D.",
     idle:"Stars swirling, eyes on you.", near:"Stars swirling toward you…", grab:"Caught in its gravity. Drag.", splash:"A small supernova." },
   { type:"slime", name:"Slime", label:"SLIME", tag:"Bounciest",
-    blurb:"Translucent jelly with bubbles rising inside it, big round eyes with blush, and a wobbly squash-and-stretch bounce. Tap for a jelly boing.",
+    blurb:"Translucent jelly with bubbles rising inside it, big round eyes with blush, and a wobbly squash-and-stretch bounce. Tap for a jelly boing. Jelly spheres wobble around it in 3D.",
     idle:"Wobbling, watching you.", near:"Wobbling faster…", grab:"Squished. Drag it around.", splash:"Boing. Jelly everywhere." },
   { type:"honey", name:"Honey", label:"HONEY", tag:"Honeycomb",
-    blurb:"A real honeycomb face — wax-walled hexagonal cells filled with glossy honey that glow as your cursor nears, slow drips under its edge, sweet round eyes, and a heavy, slow lean. Tap for a slow golden splash.",
+    blurb:"A real honeycomb face — wax-walled hexagonal cells filled with glossy honey that glow as your cursor nears, slow drips under its edge, sweet round eyes, and a heavy, slow lean. Tap for a slow golden splash. Golden honeycomb prisms float around it in 3D.",
     idle:"Honeycomb dripping slowly…", near:"Honeycomb cells glowing…", grab:"Very stuck. Drag slowly.", splash:"A slow golden splash." },
   { type:"ink", name:"Ink", label:"INK", tag:"Messiest",
-    blurb:"Inky eyes track your cursor and leave a fading ink trail and splatters. No brush-stroke strands.",
+    blurb:"Inky eyes track your cursor and leave a fading ink trail and splatters. No brush-stroke strands. Glossy ink orbs orbit it in 3D.",
     idle:"Ink pooling, eyes on you.", near:"Ink trailing your cursor…", grab:"Inked. Drag to smear.", splash:"Splatter!" }
 ];
 
 var CFG = {
-  carnage:{ colors:["#6d060d","#b30f1a","#e5383b"], cursor:"#dc2626", iris:"#b30f1a", sclera:"#ffffff", brow:"#2b0205", outline:"#1a0505", eye:"almond", browStyle:"angry", k:190, damp:11, shape:"drop",  grav:560, splashN:36, tentacle:"spiky", tent:"#7a0a12", tentAlt:"#b30f1a", tentCore:"rgba(255,110,110,.32)", tentShadow:"rgba(60,2,6,.45)" },
+  carnage:{ colors:["#6d060d","#b30f1a","#e5383b"], cursor:"#dc2626", iris:"#e5383b", sclera:"#ffffff", brow:"#1c0206", outline:"#140204", eye:"carnage", browStyle:"none", k:190, damp:11, shape:"drop",  grav:560, splashN:36, tentacle:"spiky", tent:"#7a0a12", tentAlt:"#b30f1a", tentCore:"rgba(255,110,110,.32)", tentShadow:"rgba(60,2,6,.45)" },
   anti:   { colors:["#cfc9b8","#efeadd","#ffffff"], cursor:"#57534e", iris:"#17181d", sclera:"#ffffff", brow:"#17181d", outline:"#17181d", eye:"symbiote", browStyle:"none", k:115, damp:14, shape:"drop",  grav:480, splashN:26, tentacle:"goo",  tent:"#f7f2e2", tentCore:"rgba(122,110,84,.22)", tentShadow:"rgba(80,72,52,.38)" },
   spidey: { colors:["#c81e2b","#ffffff","#2563eb"], cursor:"#2563eb", iris:"#1d4ed8", sclera:"#ffffff", brow:"#111827", outline:"#111827", eye:"lens",     browStyle:"none", k:170, damp:12, shape:"drop",  grav:460, splashN:28, web:true },
   electric:{colors:["#7dd3fc","#38bdf8","#e0f2fe"], cursor:"#0284c7", iris:"#38bdf8", sclera:"#06283d", brow:"#7dd3fc", outline:"#38bdf8", eye:"glow",     browStyle:"none", k:230, damp:9,  shape:"spark", grav:160, splashN:34, wave:true },
-  lava:   { colors:["#c2410c","#f97316","#fbbf24"], cursor:"#ea580c", iris:"#ea580c", sclera:"#fff7ed", brow:"#ffb37a", outline:"#1c0d04", eye:"almond", browStyle:"none",  k:105, damp:13, shape:"ember", grav:320, splashN:34 },
-  fire:   { colors:["#dc2626","#f97316","#fbbf24","#fef08a"], cursor:"#ea580c", iris:"#b91c1c", sclera:"#fff7ed", brow:"#7f1d1d", outline:"#450a0a", eye:"almond", browStyle:"none", k:190, damp:10, shape:"flame", grav:120, splashN:36 },
-  ice:    { colors:["#7dd3fc","#bae6fd","#ffffff"], cursor:"#0284c7", iris:"#0284c7", sclera:"#ffffff", brow:"#0b3a56", outline:"#0b3a56", eye:"almond", browStyle:"none",  k:260, damp:16, shape:"shard", grav:640, splashN:30 },
-  water:  { colors:["#0369a1","#0ea5e9","#67e8f9","#ecfeff"], cursor:"#0284c7", iris:"#0369a1", sclera:"#ffffff", brow:"#0c4a6e", outline:"#0c4a6e", eye:"round", browStyle:"none", k:120, damp:8, shape:"drop", grav:620, splashN:34, blush:true },
-  galaxy: { colors:["#a855f7","#ec4899","#38bdf8","#ffffff"], cursor:"#9333ea", iris:"#7c3aed", sclera:"#ffffff", brow:"#e9d5ff", outline:"#1e1038", eye:"almond", browStyle:"none",   k:130, damp:11, shape:"star", grav:60, splashN:36 },
-  slime:  { colors:["#16a34a","#4ade80","#a7f3c0"], cursor:"#16a34a", iris:"#14532d", sclera:"#ffffff", brow:"#06351a", outline:"#06351a", eye:"round",  browStyle:"none",  k:95,  damp:5.2,shape:"bubble",grav:380, splashN:28, blush:true },
-  honey:  { colors:["#b45309","#f59e0b","#fcd34d"], cursor:"#d97706", iris:"#92400e", sclera:"#ffffff", brow:"#4a2a02", outline:"#4a2a02", eye:"round",  browStyle:"none",  k:44,  damp:15, shape:"hex",   grav:320, splashN:24, blush:true },
-  ink:    { colors:["#0a0e24","#1b2350","#33418c"], cursor:"#3730a3", iris:"#33418c", sclera:"#ffffff", brow:"#c7d2fe", outline:"#0a0e24", eye:"almond", browStyle:"none",  k:180, damp:11, shape:"inkdrop",grav:560,splashN:34 }
+  lava:   { colors:["#c2410c","#f97316","#fbbf24"], cursor:"#ea580c", iris:"#ea580c", sclera:"#fff7ed", brow:"#ffb37a", outline:"#1c0d04", eye:"almond", browStyle:"none",  k:105, damp:13, shape:"ember", grav:320, splashN:34, orb:"rock", orbSpeed:0.45 },
+  fire:   { colors:["#dc2626","#f97316","#fbbf24","#fef08a"], cursor:"#ea580c", iris:"#b91c1c", sclera:"#fff7ed", brow:"#7f1d1d", outline:"#450a0a", eye:"almond", browStyle:"none", k:190, damp:10, shape:"flame", grav:120, splashN:36, orb:"fireball", orbSpeed:0.8 },
+  ice:    { colors:["#7dd3fc","#bae6fd","#ffffff"], cursor:"#0284c7", iris:"#0284c7", sclera:"#ffffff", brow:"#0b3a56", outline:"#0b3a56", eye:"almond", browStyle:"none",  k:260, damp:16, shape:"shard", grav:640, splashN:30, orb:"crystal", orbSpeed:0.5 },
+  water:  { colors:["#0369a1","#0ea5e9","#67e8f9","#ecfeff"], cursor:"#0284c7", iris:"#0369a1", sclera:"#ffffff", brow:"#0c4a6e", outline:"#0c4a6e", eye:"round", browStyle:"none", k:120, damp:8, shape:"drop", grav:620, splashN:34, blush:true, orb:"bubbleorb", orbSpeed:0.55 },
+  galaxy: { colors:["#a855f7","#ec4899","#38bdf8","#ffffff"], cursor:"#9333ea", iris:"#7c3aed", sclera:"#ffffff", brow:"#e9d5ff", outline:"#1e1038", eye:"almond", browStyle:"none",   k:130, damp:11, shape:"star", grav:60, splashN:36, orb:"planet", orbSpeed:0.42 },
+  slime:  { colors:["#16a34a","#4ade80","#a7f3c0"], cursor:"#16a34a", iris:"#14532d", sclera:"#ffffff", brow:"#06351a", outline:"#06351a", eye:"round",  browStyle:"none",  k:95,  damp:5.2,shape:"bubble",grav:380, splashN:28, blush:true, orb:"jelly", orbSpeed:0.6 },
+  honey:  { colors:["#b45309","#f59e0b","#fcd34d"], cursor:"#d97706", iris:"#92400e", sclera:"#ffffff", brow:"#4a2a02", outline:"#4a2a02", eye:"round",  browStyle:"none",  k:44,  damp:15, shape:"hex",   grav:320, splashN:24, blush:true, orb:"hexprism", orbSpeed:0.32 },
+  ink:    { colors:["#0a0e24","#1b2350","#33418c"], cursor:"#3730a3", iris:"#33418c", sclera:"#ffffff", brow:"#c7d2fe", outline:"#0a0e24", eye:"almond", browStyle:"none",  k:180, damp:11, shape:"inkdrop",grav:560,splashN:34, orb:"inkorb", orbSpeed:0.55 }
 };
 
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
@@ -608,7 +652,7 @@ DEFS.forEach(function(d, di){
   card.innerHTML =
     '<div class="stage">' +
       '<canvas aria-hidden="true"></canvas>' +
-      '<button class="btn" type="button" aria-label="' + d.name + ' button. Its eyes follow your cursor' + (CFG[d.type].tentacle ? ' and its tentacles reach for it' : '') + (d.type === "spidey" ? ' and its web net shoots to it and every touch gives a web ring, with no splash' : '') + (d.type === "electric" ? ' and electric waves reach for it' : '') + (d.type === "water" ? ' and little fish swim inside it and gather to your cursor' : '') + (d.type === "spidey" ? '. Press for a web ring, drag to stretch.' : '. Press to splash, drag to stretch.') + '">' +
+      '<button class="btn" type="button" aria-label="' + d.name + (CFG[d.type].orb ? ' button with 3D elements orbiting it.' : ' button with 3D depth.') + ' Its eyes follow your cursor' + (CFG[d.type].tentacle ? ' and its tentacles reach for it' : '') + (d.type === "spidey" ? ' and its web net shoots to it and every touch gives a web ring, with no splash' : '') + (d.type === "electric" ? ' and electric waves reach for it' : '') + (d.type === "water" ? ' and little fish swim inside it and gather to your cursor' : '') + (d.type === "spidey" ? '. Press for a web ring, drag to stretch.' : '. Press to splash, drag to stretch.') + '">' +
         '<span class="label">' + d.label + '</span>' +
       '</button>' +
       '<div class="status"><i></i><span>' + d.idle + '</span></div>' +
@@ -677,6 +721,27 @@ function Stage(def, index){
   }
   this.stars = [];
   for (var i = 0; i < 42; i++) this.stars.push({ x: Math.random(), y: Math.random(), r: rand(.7, 2.1), p: rand(0, 6.28) });
+  /* 3D elements orbiting the button (only where cfg.orb is set —
+     Carnage, Anti-Venom, Spider-Man and Electric have none):
+     themed solids that pass behind it at the top of their orbit
+     and in front at the bottom, shrinking and fading with depth.
+     One big ringed planet leads Galaxy's moons; the rest are each
+     button's own material. */
+  this.orbitT = rand(0, 6.28);
+  this.depthY = 2.2; /* extrusion depth, squashes flat when pressed */
+  this.orbiters = [];
+  var orbN = this.cfg.orb ? 6 : 0;
+  for (var oi = 0; oi < orbN; oi++){
+    var orbR;
+    if (this.type === "galaxy") orbR = oi === 0 ? 15 : rand(4.5, 8);
+    else if (this.type === "honey" || this.type === "ice" || this.type === "lava") orbR = rand(9, 13.5);
+    else orbR = rand(7.5, 12);
+    this.orbiters.push({
+      a: oi / orbN * Math.PI * 2 + rand(-0.22, 0.22),
+      r: orbR, lane: rand(0.86, 1.1), speed: rand(0.82, 1.18),
+      phase: rand(0, 6.28), spin: rand(-1, 1), big: oi === 0
+    });
+  }
   this.bind();
   this.resize();
 }
@@ -845,6 +910,9 @@ Stage.prototype.splash = function(x, y, power){
       size: this.type==="honey" ? rand(3, 9) : this.type==="slime" ? rand(2.5, 7) : rand(2, 5.5),
       color: pick(cfg.colors),
       shape: this.type==="slime" && i % 3 === 0 ? "blob" : cfg.shape, /* jelly chunks among the bubbles */
+      /* 3D depth: nearer bits fly bigger and brighter, farther
+         bits smaller and fainter, projected from the splash point */
+      z: rand(-42, 42), vz: rand(-95, 95), ox: x, oy: y,
       rot: rand(0, 6.28), vr: rand(-9, 9)
     });
   }
@@ -1139,12 +1207,25 @@ Stage.prototype.update = function(dt, t){
     sy += swell; sx -= swell * 0.5;
   }
   this.scaleX = sx; this.scaleY = sy;
+  /* 3D for every button: the orbit speeds up as you near or press,
+     the extruded side wall squashes flat under a press and lifts
+     taller as you approach, and the whole pill tilts toward your
+     cursor and pops out of the stage (perspective is on the stage).
+     Heavy Honey barely tilts; eager Slime tilts most after Water. */
+  var strengthNow = down.length ? 1 : hoverS;
+  if (!REDUCED)
+    this.orbitT += dt * (cfg.orbSpeed || 0.55) * (1 + strengthNow * 1.15 + this.flare * 0.8);
+  var dyTarget = down.length ? 0.65 : 2.1 + hoverS * 0.95;
+  this.depthY += (dyTarget - this.depthY) * Math.min(1, dt * 10);
+  this.btn.style.setProperty("--dy", this.depthY.toFixed(2) + "px");
   var tilt3d = "";
-  if (this.type === "water" && !REDUCED){
-    /* the aquarium tilts in 3D toward your cursor (perspective is on
-       the stage), so the glass face catches the light as you move */
-    tilt3d = " rotateY(" + (this.lookX * 9).toFixed(2) + "deg)" +
-             " rotateX(" + (-this.lookY * 6).toFixed(2) + "deg)";
+  if (!REDUCED){
+    var tiltAmt = (this.type === "honey" ? 5.5 : this.type === "slime" ? 8 :
+                   this.type === "water" ? 9 : 10.5) * (anyP ? 1 : 0.5);
+    var popZ = down.length ? -9 : hoverS * 12 + this.flare * 5;
+    tilt3d = " rotateY(" + (this.lookX * tiltAmt).toFixed(2) + "deg)" +
+             " rotateX(" + (-this.lookY * tiltAmt * 0.62).toFixed(2) + "deg)" +
+             " translateZ(" + popZ.toFixed(1) + "px)";
   }
   this.btn.style.transform =
     "translate(calc(-50% + " + this.ox.toFixed(1) + "px), calc(-50% + " + this.oy.toFixed(1) + "px))" +
@@ -1181,9 +1262,14 @@ Stage.prototype.update = function(dt, t){
   if (anyP){
     lookTX = clamp((anyP.x - c.x) / 155, -1, 1);
     lookTY = clamp((anyP.y - (c.y - 15)) / 115, -1, 1);
-    lookSpeed = this.type === "electric" || this.type === "fire" ? 16 : this.type === "spidey" ? 13 : 11;
+    lookSpeed = this.type === "electric" || this.type === "fire" ? 16 : this.type === "carnage" ? 15 : this.type === "spidey" ? 13 : 11;
   } else if (REDUCED){
     lookTX = 0; lookTY = 0; lookSpeed = 4;
+  } else if (this.type === "carnage"){
+    /* Carnage never rests: wide, darting saccades while it idles */
+    lookTX = Math.sin(t * 0.9 + this.phase) * 0.72 + Math.sin(t * 3.1 + this.phase * 2.1) * 0.2;
+    lookTY = Math.cos(t * 0.7 + this.phase * 1.3) * 0.42;
+    lookSpeed = 5.2;
   } else {
     /* idle wander with little saccade-like steps */
     lookTX = Math.sin(t * 0.65 + this.phase) * 0.55 + Math.sin(t * 2.3 + this.phase * 2.1) * 0.12;
@@ -1199,8 +1285,9 @@ Stage.prototype.update = function(dt, t){
   else if (!REDUCED && blinkCycle > 0.42 && blinkCycle < 0.62 && ((t + this.phase) % 12.9) < 4.3)
     blinkOpen = 1 - 0.7 * Math.sin(Math.PI * (blinkCycle - 0.42) / 0.2); /* occasional double-blink */
   var squintTarget = 1;
-  if (down.length) squintTarget = cfg.eye === "lens" ? 0.42 : cfg.eye === "symbiote" ? 0.58 : 0.32;
+  if (down.length) squintTarget = cfg.eye === "lens" ? 0.42 : cfg.eye === "symbiote" ? 0.58 : cfg.eye === "carnage" ? 0.44 : 0.32;
   else if (cfg.eye === "lens") squintTarget = 1 - 0.2 * hoverS;       /* lenses narrow in focus */
+  else if (cfg.eye === "carnage") squintTarget = 1 - 0.16 * hoverS;   /* Carnage narrows on its prey */
   else if (cfg.eye === "symbiote") squintTarget = 1 + 0.06 * hoverS;  /* symbiote eyes widen */
   this.squint += (squintTarget - this.squint) * Math.min(1, dt * 12);
   this.eyeOpen = blinkOpen * this.squint;
@@ -1256,6 +1343,7 @@ Stage.prototype.update = function(dt, t){
   var grav = cfg.grav;
   for (var i = this.particles.length - 1; i >= 0; i--){
     var p = this.particles[i];
+    if (p.z === undefined){ p.z = rand(-34, 34); p.vz = rand(-16, 16); p.ox = p.x; p.oy = p.y; }
     p.life += dt;
     if (p.life >= p.max){ this.particles.splice(i, 1); continue; }
     var g;
@@ -1410,9 +1498,12 @@ Stage.prototype.drawStrand = function(pts, baseR, tipR, color, phase, t){
     ctx.strokeStyle = cfg.tentCore; ctx.lineCap = "round"; ctx.lineJoin = "round";
     if (this.type === "electric"){ ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 9; }
     for (var k = 0; k < n; k++){
-      ctx.lineWidth = Math.max(0.7, radii[k] * 0.9);
+      /* highlight offset toward the light, so the strand shades
+         like a round 3D tube instead of a flat ribbon */
+      ctx.lineWidth = Math.max(0.6, radii[k] * 0.55);
       ctx.beginPath();
-      ctx.moveTo(pts[k].x, pts[k].y); ctx.lineTo(pts[k+1].x, pts[k+1].y);
+      ctx.moveTo(pts[k].x - radii[k] * 0.34, pts[k].y - radii[k] * 0.38);
+      ctx.lineTo(pts[k+1].x - radii[k+1] * 0.34, pts[k+1].y - radii[k+1] * 0.38);
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
@@ -1558,15 +1649,16 @@ Stage.prototype.drawWebNet = function(t){
       }
       threads.push(pts);
     }
-    function strokePath(pts, width, style){
+    function strokePath(pts, width, style, ox, oy){
       ctx.strokeStyle = style; ctx.lineWidth = width;
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.beginPath();
-      pts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+      pts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x + (ox||0), pt.y + (oy||0)); else ctx.lineTo(pt.x + (ox||0), pt.y + (oy||0)); });
       ctx.stroke();
     }
     ctx.save(); ctx.globalAlpha = alpha;
-    threads.forEach(function(pts){ strokePath(pts, 3.4, "rgba(15,23,42,.20)"); });
+    /* shadow copy dropped down-right, so the net hangs in 3D space */
+    threads.forEach(function(pts){ strokePath(pts, 3.4, "rgba(15,23,42,.20)", 2.5, 3.5); });
     [0.26, 0.44, 0.62, 0.8, 0.92].forEach(function(f){
       var ring = threads.map(function(pts){
         var idx = f * 10, i0 = Math.floor(idx), fr = idx - i0;
@@ -1631,6 +1723,8 @@ Stage.prototype.drawWebRingShape = function(cx, cy, R, alpha, rot){
     }
   }
   ctx.save(); ctx.globalAlpha = alpha;
+  /* tilted plane: the ring is seen at an angle, in 3D */
+  ctx.translate(cx, cy); ctx.scale(1, 0.84); ctx.translate(-cx, -cy);
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   var passes = [["rgba(15,23,42,.28)", 3.6], ["rgba(255,255,255,.97)", 1.9]];
   passes.forEach(function(pass){
@@ -1791,6 +1885,7 @@ Stage.prototype.drawShockWaves = function(t){
       var R = (16 + ease * 132 * r.power) * layer[0];
       ctx.save();
       ctx.globalAlpha = (1 - r.t) * layer[1];
+      ctx.translate(r.x, r.y); ctx.scale(1, 0.8); ctx.translate(-r.x, -r.y); /* 3D tilted plane */
       ctx.lineCap = "round"; ctx.lineJoin = "round";
       ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12;
       ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3.2 * (1 - r.t) + 0.8;
@@ -1905,8 +2000,9 @@ Stage.prototype.drawGravity = function(t){
     var rad = (0.35 + u * 0.85) * (1 - 0.22 * strength);
     var x = c.x + Math.cos(ang) * rad * this.bw * 0.62;
     var y = c.y + Math.sin(ang) * rad * this.bh * 1.05;
-    var size = 1 + (1 - u) * 2.2;
-    ctx.globalAlpha = strength * (0.25 + 0.7 * (1 - u));
+    var depthF = 0.65 + 0.6 * (Math.sin(ang) * 0.5 + 0.5); /* front of the swirl is nearer */
+    var size = (1 + (1 - u) * 2.2) * depthF;
+    ctx.globalAlpha = strength * (0.25 + 0.7 * (1 - u)) * depthF;
     this.drawMini("star", x, y, size, this.cfg.colors[i % this.cfg.colors.length], ang);
   }
   ctx.restore();
@@ -1922,20 +2018,21 @@ Stage.prototype.drawFlames = function(t){
   var lean = target ? clamp((target.x - c.x) / 200, -1, 1) * (0.35 + 0.65 * strength) : 0;
   var tt = REDUCED ? 2.2 : t;
   var N = 11;
+  for (var layer = 0; layer < 2; layer++){ /* back flames taller and darker, front flames bright: 3D depth */
   for (var i = 0; i < N; i++){
     var u = i / (N - 1);
-    var fx = c.x - this.bw/2 + 18 + u * (this.bw - 36);
+    var fx = c.x - this.bw/2 + 18 + u * (this.bw - 36) + (layer === 0 ? 7 : 0);
     var edgeY = c.y - this.bh/2 + Math.pow(Math.abs(u - 0.5) * 2, 2) * 14 + 6;
     var flick = REDUCED ? 0.75 : 0.72 + 0.28 * Math.sin(tt * 9 + i * 2.4) * Math.sin(tt * 5.3 + i * 1.1);
-    var hgt = (20 + 15 * Math.sin(Math.PI * u)) * flick * (0.8 + 0.55 * strength);
-    var wid = 13 + 6 * Math.sin(Math.PI * u);
+    var hgt = (20 + 15 * Math.sin(Math.PI * u)) * flick * (0.8 + 0.55 * strength) * (layer === 0 ? 1.26 : 1);
+    var wid = (13 + 6 * Math.sin(Math.PI * u)) * (layer === 0 ? 1.18 : 1);
     var tipX = fx + lean * hgt * 0.55 + (REDUCED ? 0 : Math.sin(tt * 7 + i * 1.7) * 3);
     var tipY = edgeY - hgt;
     var grad = ctx.createLinearGradient(fx, edgeY, tipX, tipY);
-    grad.addColorStop(0, "rgba(220,38,38,.92)");
-    grad.addColorStop(0.55, "rgba(249,115,22,.92)");
-    grad.addColorStop(1, "rgba(251,191,36,.95)");
-    ctx.save();
+    grad.addColorStop(0, layer === 0 ? "rgba(127,29,29,.92)" : "rgba(220,38,38,.92)");
+    grad.addColorStop(0.55, layer === 0 ? "rgba(185,28,28,.92)" : "rgba(249,115,22,.92)");
+    grad.addColorStop(1, layer === 0 ? "rgba(234,88,12,.95)" : "rgba(251,191,36,.95)");
+    ctx.save(); ctx.globalAlpha = layer === 0 ? 0.55 : 1;
     ctx.shadowColor = "rgba(249,115,22,.8)"; ctx.shadowBlur = 12;
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -1945,6 +2042,7 @@ Stage.prototype.drawFlames = function(t){
     ctx.quadraticCurveTo(fx, edgeY + 5, fx - wid/2, edgeY);
     ctx.closePath(); ctx.fill();
     ctx.shadowBlur = 0;
+    if (layer === 0){ ctx.restore(); continue; } /* bright core only on the front flames */
     ctx.fillStyle = "rgba(254,240,138,.9)";
     ctx.beginPath();
     ctx.moveTo(fx - wid * 0.24, edgeY);
@@ -1953,6 +2051,7 @@ Stage.prototype.drawFlames = function(t){
     ctx.quadraticCurveTo(fx, edgeY + 4, fx - wid * 0.24, edgeY);
     ctx.closePath(); ctx.fill();
     ctx.restore();
+  }
   }
 };
 
@@ -2224,10 +2323,13 @@ Stage.prototype.drawCursor = function(p, t){
   /* three themed bits orbiting the ring — dots only, nothing connects them */
   if (!REDUCED){
     for (var i = 0; i < 3; i++){
+      /* orbiting in a tilted 3D ring: flatter ellipse, and each bit
+         grows as it swings to the front, shrinks behind */
       var a = t * 2.6 + i * (Math.PI * 2 / 3) + this.phase;
       var ox = p.rx + Math.cos(a) * (p.ringR + 8);
-      var oy = p.ry + Math.sin(a) * (p.ringR + 8);
-      this.drawMini(cfg.shape, ox, oy, 2.6, cfg.colors[i % cfg.colors.length], a);
+      var oy = p.ry + Math.sin(a) * (p.ringR + 8) * 0.72;
+      var oScale = 0.65 + 0.55 * (Math.sin(a) * 0.5 + 0.5);
+      this.drawMini(cfg.shape, ox, oy, 2.6 * oScale, cfg.colors[i % cfg.colors.length], a);
     }
   }
   /* exact pointer dot, so the real position is never lost */
@@ -2327,6 +2429,19 @@ Stage.prototype.drawIdle = function(t){
         var glow = hStrength * clamp(1 - dCursor / 115, 0, 1);
         var shimmer = REDUCED ? 0 : Math.sin(t * 1.15 + hash * 6.28) * 0.045;
         var cellR = hexR - 1.6; /* the gap left behind is the wax wall */
+        /* extruded cell wall: a dark copy dropped down-right, so
+           each cell stands proud of the comb in 3D */
+        ctx.save(); ctx.translate(2.6, 3.2);
+        ctx.beginPath();
+        for (var vi0 = 0; vi0 < 6; vi0++){
+          var va0 = Math.PI/2 + vi0 * Math.PI/3;
+          var vx0 = hx3 + Math.cos(va0) * cellR, vy0 = hy3 + Math.sin(va0) * cellR;
+          if (vi0 === 0) ctx.moveTo(vx0, vy0); else ctx.lineTo(vx0, vy0);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "rgba(110,48,3,.38)";
+        ctx.fill();
+        ctx.restore();
         ctx.beginPath();
         for (var vi = 0; vi < 6; vi++){
           var va = Math.PI/2 + vi * Math.PI/3; /* pointy-top cell */
@@ -2494,13 +2609,340 @@ Stage.prototype.drawIdle = function(t){
   }
 };
 
+
+/* soft shadow on the stage floor under the button, tightening and
+   darkening as it presses down, loosening as it lifts toward you */
+Stage.prototype.drawGroundShadow = function(){
+  if (!this.visible) return;
+  var ctx = this.ctx, c = this.center();
+  var down = this.tentDown.length > 0;
+  var alpha = down ? 0.42 : 0.30 - 0.07 * this.tentHoverS;
+  var rx = this.bw * 0.47 * this.scaleX * (1 + 0.04 * this.tentHoverS - (down ? 0.03 : 0));
+  var y = c.y + this.bh / 2 * this.scaleY + 21;
+  ctx.save(); ctx.translate(c.x, y); ctx.scale(1, 0.20);
+  var g = ctx.createRadialGradient(0, 0, 4, 0, 0, rx);
+  g.addColorStop(0, "rgba(0,0,0," + alpha.toFixed(3) + ")");
+  g.addColorStop(0.65, "rgba(0,0,0," + (alpha * 0.55).toFixed(3) + ")");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, rx, 0, 6.29); ctx.fill();
+  ctx.restore();
+};
+
+/* the 3D elements orbiting the button, in two passes: the back half
+   of the orbit (drawn first, then masked out where the pill sits,
+   so they truly pass behind it) and the front half (drawn over
+   everything but the eyes and cursor). Depth z shrinks, fades and
+   slows the far ones through a simple perspective projection. */
+Stage.prototype.drawOrbiters = function(t, front){
+  if (!this.visible || !this.orbiters.length) return;
+  var c = this.center(), self = this;
+  var strength = this.tentDown.length ? 1 : this.tentHoverS;
+  /* Galaxy's ringed planet needs extra room so its ring never clips */
+  var rx = Math.min(this.bw * 0.60, this.w / 2 - (this.type === "galaxy" ? 40 : 22)) * (1 + 0.05 * strength);
+  var ry = this.bh * 0.94 * (1 + 0.05 * strength);
+  var dir = (this.cfg.orbSpeed || 0.55) < 0 ? -1 : 1;
+  var items = [];
+  this.orbiters.forEach(function(o){
+    var ang = o.a + self.orbitT * o.speed;
+    var z = Math.sin(ang);
+    if (front ? z <= 0.06 : z > 0.06) return;
+    var persp = 300 / (300 - z * 82);
+    items.push({
+      o: o, z: z,
+      x: c.x + Math.cos(ang) * rx * o.lane,
+      y: c.y + Math.sin(ang) * ry * o.lane + (REDUCED ? 0 : Math.sin(t * 1.7 + o.phase) * 3),
+      r: o.r * persp * (self.bh / 88),
+      alpha: 0.42 + 0.58 * (z * 0.5 + 0.5),
+      vel: Math.atan2(Math.cos(ang) * 0.5 * dir, -Math.sin(ang) * dir)
+    });
+  });
+  items.sort(function(a, b){ return a.z - b.z; }); /* far to near */
+  items.forEach(function(it){ self.drawOrbiter(it.o, it.x, it.y, it.r, it.alpha, it.vel, t); });
+};
+
+/* one orbiting 3D element, in its button's own material */
+Stage.prototype.drawOrbiter = function(o, x, y, r, alpha, vel, t){
+  var ctx = this.ctx, kind = this.cfg.orb || "goo", self = this;
+  var tt = REDUCED ? 1.4 : t;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y);
+  function sphere(dark, mid, light){
+    var g = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.12, 0, 0, r * 1.25);
+    g.addColorStop(0, light); g.addColorStop(0.45, mid); g.addColorStop(1, dark);
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.28, r * 0.16, -0.6, 0, 6.29); ctx.fill();
+  }
+  function hexPts(cx, cy, rr){
+    var pts = [];
+    for (var i = 0; i < 6; i++){
+      var a = Math.PI / 2 + i * Math.PI / 3;
+      pts.push({ x: cx + Math.cos(a) * rr, y: cy + Math.sin(a) * rr });
+    }
+    return pts;
+  }
+  if (kind === "spikegoo" || kind === "goo"){
+    if (kind === "spikegoo"){
+      ctx.save(); ctx.rotate(o.phase + (REDUCED ? 0 : tt * 0.35 * o.spin));
+      ctx.fillStyle = "#4d0509";
+      for (var si = 0; si < 9; si++){
+        var sa = si / 9 * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(sa - 0.16) * r * 0.82, Math.sin(sa - 0.16) * r * 0.82);
+        ctx.lineTo(Math.cos(sa) * r * 1.42, Math.sin(sa) * r * 1.42);
+        ctx.lineTo(Math.cos(sa + 0.16) * r * 0.82, Math.sin(sa + 0.16) * r * 0.82);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (this.type === "carnage") sphere("#4d0509", "#b30f1a", "#ff6b6b");
+    else sphere("#a8a28e", "#efeadd", "#ffffff");
+    /* a drip of goo swelling off the bottom */
+    ctx.fillStyle = this.type === "carnage" ? "#a4131c" : "#e7e1cf";
+    ctx.beginPath(); ctx.arc(r * 0.3, r * 0.84, r * 0.34, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.75)";
+    ctx.beginPath(); ctx.arc(r * 0.18, r * 0.72, r * 0.11, 0, 6.29); ctx.fill();
+  } else if (kind === "inkorb"){
+    sphere("#05070f", "#1b2350", "#5b6ee1");
+    ctx.strokeStyle = "rgba(147,168,255,.85)"; ctx.lineWidth = Math.max(1.2, r * 0.16); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.86, -0.95, 0.95); ctx.stroke(); /* blue rim light */
+  } else if (kind === "webball"){
+    sphere("#94a3b8", "#e8eef7", "#ffffff");
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.clip();
+    ctx.fillStyle = "rgba(200,30,43,.85)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.58, -r * 0.68, r * 0.62, r * 0.42, -0.6, 0, 6.29); ctx.fill();
+    ctx.fillStyle = "rgba(37,99,235,.55)";
+    ctx.beginPath(); ctx.ellipse(r * 0.62, r * 0.72, r * 0.58, r * 0.4, -0.6, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(71,85,105,.75)"; ctx.lineWidth = Math.max(1, r * 0.09);
+    [0.42, 0.8].forEach(function(f){
+      ctx.beginPath(); ctx.ellipse(0, 0, r * f, r, 0, 0, 6.29); ctx.stroke();
+    });
+    [-0.45, 0, 0.45].forEach(function(f){
+      ctx.beginPath(); ctx.ellipse(0, r * f, r * 0.96, r * 0.34, 0, 0, 6.29); ctx.stroke();
+    });
+    ctx.restore();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.26, r * 0.15, -0.6, 0, 6.29); ctx.fill();
+  } else if (kind === "plasma"){
+    var glow = ctx.createRadialGradient(0, 0, r * 0.4, 0, 0, r * 1.75);
+    glow.addColorStop(0, "rgba(56,189,248,.5)"); glow.addColorStop(1, "rgba(56,189,248,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0, 0, r * 1.75, 0, 6.29); ctx.fill();
+    sphere("#0369a1", "#38bdf8", "#f0f9ff");
+    ctx.save();
+    ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 8;
+    for (var pk = 0; pk < 3; pk++){
+      var baseA = (REDUCED ? 0 : tt * 3.2) + pk * 2.1 + o.phase;
+      ctx.beginPath();
+      for (var pj = 0; pj <= 4; pj++){
+        var pa = baseA + pj * 0.34;
+        var pr = r * (1.08 + 0.34 * Math.abs(Math.sin(pj * 2.4 + pk * 1.7 + o.phase)));
+        var px = Math.cos(pa) * pr, py = Math.sin(pa) * pr;
+        if (pj === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (kind === "rock"){
+    ctx.save(); ctx.rotate(o.phase + (REDUCED ? 0 : tt * 0.4 * o.spin));
+    var pts = [];
+    for (var ri = 0; ri < 7; ri++){
+      var ra = ri / 7 * Math.PI * 2;
+      var rr = r * (0.78 + 0.3 * Math.abs(Math.sin(ri * 2.7 + o.phase)));
+      pts.push({ x: Math.cos(ra) * rr, y: Math.sin(ra) * rr });
+    }
+    for (var rf = 0; rf < 7; rf++){
+      var p1 = pts[rf], p2 = pts[(rf + 1) % 7];
+      ctx.fillStyle = rf % 2 ? "#3a2c26" : "#17100d";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(0,0,0,.6)"; ctx.lineWidth = 1.2; ctx.lineJoin = "round";
+    ctx.beginPath();
+    pts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.stroke();
+    /* molten cracks glowing through the facets */
+    ctx.save();
+    ctx.strokeStyle = "#fb923c"; ctx.lineWidth = Math.max(1.2, r * 0.13); ctx.lineCap = "round";
+    ctx.shadowColor = "#f97316"; ctx.shadowBlur = 9;
+    [0, 2, 4].forEach(function(idx){
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(pts[idx].x * 0.55, pts[idx].y * 0.55);
+      ctx.lineTo(pts[idx].x * 0.92, pts[idx].y * 0.92);
+      ctx.stroke();
+    });
+    ctx.restore();
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, 6.29); ctx.fill();
+    ctx.restore();
+  } else if (kind === "fireball"){
+    ctx.save(); ctx.rotate(vel);
+    ctx.fillStyle = "rgba(220,38,38,.9)";
+    ctx.shadowColor = "rgba(249,115,22,.85)"; ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(-r * 2.15, 0);
+    ctx.quadraticCurveTo(-r * 0.7, -r * 0.88, r * 0.35, -r * 0.4);
+    ctx.quadraticCurveTo(r * 0.7, 0, r * 0.35, r * 0.4);
+    ctx.quadraticCurveTo(-r * 0.7, r * 0.88, -r * 2.15, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(249,115,22,.95)";
+    ctx.beginPath();
+    ctx.moveTo(-r * 1.45, 0);
+    ctx.quadraticCurveTo(-r * 0.4, -r * 0.55, r * 0.3, 0);
+    ctx.quadraticCurveTo(-r * 0.4, r * 0.55, -r * 1.45, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    var fg = ctx.createRadialGradient(r * 0.1, -r * 0.25, r * 0.1, r * 0.15, 0, r * 1.05);
+    fg.addColorStop(0, "#fef9c3"); fg.addColorStop(0.45, "#fbbf24");
+    fg.addColorStop(0.8, "#f97316"); fg.addColorStop(1, "#dc2626");
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.arc(r * 0.15, 0, r * 0.92, 0, 6.29); ctx.fill();
+    ctx.restore();
+  } else if (kind === "crystal"){
+    ctx.save(); ctx.rotate(REDUCED ? 0.15 : Math.sin(tt * 1.3 + o.phase) * 0.22);
+    ctx.shadowColor = "rgba(125,211,252,.8)"; ctx.shadowBlur = 10;
+    ctx.fillStyle = "rgba(224,242,254,.96)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(0, r * 1.5); ctx.lineTo(-r * 0.62, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(56,189,248,.92)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 0.62, 0); ctx.lineTo(0, r * 1.5);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(186,230,253,.85)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 0.3, -r * 0.2); ctx.lineTo(0, r * 0.55); ctx.lineTo(-r * 0.3, -r * 0.2);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 1.4; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.5); ctx.lineTo(r * 0.62, 0); ctx.lineTo(0, r * 1.5); ctx.lineTo(-r * 0.62, 0);
+    ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -r * 1.5); ctx.lineTo(0, r * 1.5); ctx.stroke();
+    ctx.restore();
+    var tw = REDUCED ? 0.8 : 0.3 + 0.7 * Math.abs(Math.sin(tt * 2.4 + o.phase * 3));
+    ctx.save(); ctx.globalAlpha *= tw;
+    this.drawMini("star", r * 0.55, -r * 1.3, r * 0.3, "#ffffff", tt + o.phase);
+    ctx.restore();
+  } else if (kind === "bubbleorb"){
+    var bg = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.1, 0, 0, r * 1.2);
+    bg.addColorStop(0, "rgba(255,255,255,.9)");
+    bg.addColorStop(0.45, "rgba(103,232,249,.38)");
+    bg.addColorStop(1, "rgba(3,105,161,.6)");
+    ctx.fillStyle = bg;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(236,254,255,.95)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(0, 0, r * 0.97, 0, 6.29); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(r * 0.32, r * 0.3, r * 0.3, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.3, r * 0.17, -0.6, 0, 6.29); ctx.fill();
+  } else if (kind === "planet"){
+    if (o.big){
+      /* ringed planet: back of the ring, banded sphere, front of the ring */
+      ctx.save(); ctx.rotate(-0.32);
+      ctx.strokeStyle = "rgba(216,180,254,.8)"; ctx.lineWidth = r * 0.34; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.78, r * 0.52, 0, Math.PI, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      sphere("#2e1065", "#7c3aed", "#f0abfc");
+      ctx.save();
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.clip();
+      ctx.fillStyle = "rgba(236,72,153,.4)";
+      ctx.beginPath(); ctx.ellipse(0, r * 0.34, r * 1.05, r * 0.2, -0.08, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "rgba(56,189,248,.38)";
+      ctx.beginPath(); ctx.ellipse(0, -r * 0.3, r * 1.05, r * 0.17, -0.08, 0, 6.29); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.rotate(-0.32);
+      ctx.strokeStyle = "rgba(233,213,255,.95)"; ctx.lineWidth = r * 0.34; ctx.lineCap = "round";
+      ctx.shadowColor = "rgba(168,85,247,.7)"; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.78, r * 0.52, 0, 0, Math.PI); ctx.stroke();
+      ctx.restore();
+    } else {
+      sphere("#6d6390", "#b8aede", "#f5f0ff"); /* a little moon */
+      ctx.fillStyle = "rgba(80,70,110,.4)";
+      ctx.beginPath(); ctx.arc(r * 0.3, r * 0.22, r * 0.2, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(-r * 0.18, r * 0.48, r * 0.13, 0, 6.29); ctx.fill();
+    }
+  } else if (kind === "jelly"){
+    var wob = REDUCED ? 0 : Math.sin(tt * 4 + o.phase) * 0.09;
+    ctx.save(); ctx.scale(1 + wob, 1 - wob);
+    var jg = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.12, 0, 0, r * 1.25);
+    jg.addColorStop(0, "rgba(220,252,231,.96)");
+    jg.addColorStop(0.5, "rgba(74,222,128,.78)");
+    jg.addColorStop(1, "rgba(21,128,61,.92)");
+    ctx.fillStyle = jg;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(r * 0.3, r * 0.28, r * 0.3, 0, 6.29); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-r * 0.42, r * 0.42, r * 0.18, 0, 6.29); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.38, -r * 0.45, r * 0.3, r * 0.17, -0.6, 0, 6.29); ctx.fill();
+    ctx.restore();
+  } else if (kind === "hexprism"){
+    /* an extruded honeycomb cell: back face, side walls, front face */
+    var d = r * 0.46;
+    var back = hexPts(d * 0.75, d * 0.75, r);
+    var frontPts = hexPts(0, 0, r);
+    ctx.fillStyle = "#92400e";
+    ctx.beginPath();
+    back.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.fill();
+    for (var hi = 0; hi < 6; hi++){
+      var f1 = frontPts[hi], f2 = frontPts[(hi + 1) % 6];
+      var b1 = back[hi], b2 = back[(hi + 1) % 6];
+      ctx.fillStyle = hi % 2 ? "#b45309" : "#d97706";
+      ctx.beginPath();
+      ctx.moveTo(f1.x, f1.y); ctx.lineTo(f2.x, f2.y); ctx.lineTo(b2.x, b2.y); ctx.lineTo(b1.x, b1.y);
+      ctx.closePath(); ctx.fill();
+    }
+    var hg = ctx.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.12, 0, 0, r * 1.3);
+    hg.addColorStop(0, "#fef3c7"); hg.addColorStop(0.5, "#f59e0b"); hg.addColorStop(1, "#b45309");
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    frontPts.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(120,53,4,.75)"; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.stroke();
+    var inner = hexPts(0, 0, r * 0.62);
+    ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    inner.forEach(function(pt, j){ if (j === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.beginPath(); ctx.ellipse(-r * 0.36, -r * 0.44, r * 0.3, r * 0.16, -0.55, 0, 6.29); ctx.fill();
+  } else {
+    sphere("#333", "#888", "#fff");
+  }
+  ctx.restore();
+};
+
 /* proper character eyes: big, symmetrical, always visible.
-   Anti-Venom gets black symbiote eyes, Spider-Man white mask lenses,
-   Electric glowing eyes; the rest get larger almond / round eyes. */
+   Carnage gets jagged white symbiote eyes, Anti-Venom black symbiote
+   eyes, Spider-Man white mask lenses, Electric glowing eyes; the
+   rest get larger almond / round eyes. */
 Stage.prototype.eyePath = function(w, h){
   var ctx = this.ctx;
   ctx.beginPath();
-  if (this.cfg.eye === "round"){
+  if (this.cfg.eye === "carnage"){
+    /* designed for the right eye; the caller mirrors it for the left.
+       Sharp inner point low by the nose, top ridge sweeping up to a
+       pointed outer spike, and a torn, dripping bottom edge — the
+       chaotic symbiote eye, not a smooth almond. */
+    ctx.moveTo(-w/2, h*0.30);
+    ctx.quadraticCurveTo(-w*0.34, -h*0.10, -w*0.12, -h*0.36);
+    ctx.quadraticCurveTo(w*0.10, -h*0.52, w*0.34, -h*0.48);
+    ctx.lineTo(w/2, -h*0.40);                       /* outer spike */
+    ctx.quadraticCurveTo(w*0.40, -h*0.10, w*0.34, h*0.10);
+    ctx.lineTo(w*0.44, h*0.30);                     /* side barb */
+    ctx.lineTo(w*0.24, h*0.24);
+    ctx.quadraticCurveTo(w*0.12, h*0.46, -w*0.02, h*0.50);
+    ctx.lineTo(-w*0.10, h*0.28);                    /* torn notch */
+    ctx.lineTo(-w*0.20, h*0.52);                    /* drip point */
+    ctx.quadraticCurveTo(-w*0.38, h*0.46, -w/2, h*0.30);
+    ctx.closePath();
+  } else if (this.cfg.eye === "round"){
     ctx.ellipse(0, 0, w/2, h/2, 0, 0, 6.29);
   } else if (this.cfg.eye === "symbiote"){
     /* designed for the right eye; the caller mirrors it for the left.
@@ -2531,12 +2973,12 @@ Stage.prototype.eyePath = function(w, h){
 };
 Stage.prototype.drawEyes = function(t){
   var ctx = this.ctx, c = this.center(), cfg = this.cfg;
-  var ew = cfg.eye === "lens" ? 60 : cfg.eye === "symbiote" ? 58 : cfg.eye === "glow" ? 56 : cfg.eye === "round" ? 36 : 46;
-  var eh = cfg.eye === "lens" ? 42 : cfg.eye === "symbiote" ? 38 : cfg.eye === "glow" ? 38 : cfg.eye === "round" ? 36 : 32;
-  var gap = cfg.eye === "lens" ? 44 : cfg.eye === "symbiote" ? 42 : cfg.eye === "glow" ? 40 : cfg.eye === "round" ? 36 : 37;
+  var ew = cfg.eye === "carnage" ? 66 : cfg.eye === "lens" ? 60 : cfg.eye === "symbiote" ? 58 : cfg.eye === "glow" ? 56 : cfg.eye === "round" ? 36 : 46;
+  var eh = cfg.eye === "carnage" ? 42 : cfg.eye === "lens" ? 42 : cfg.eye === "symbiote" ? 38 : cfg.eye === "glow" ? 38 : cfg.eye === "round" ? 36 : 32;
+  var gap = cfg.eye === "carnage" ? 41 : cfg.eye === "lens" ? 44 : cfg.eye === "symbiote" ? 42 : cfg.eye === "glow" ? 40 : cfg.eye === "round" ? 36 : 37;
   var self = this;
   ctx.save();
-  ctx.translate(c.x + this.lookX * 3, c.y - 15);
+  ctx.translate(c.x + this.lookX * 3, c.y - (cfg.eye === "carnage" ? 13 : 15));
   ctx.rotate(this.rot * Math.PI / 180);
   ctx.scale(this.scaleX, this.scaleY);
   if (cfg.blush){
@@ -2547,7 +2989,33 @@ Stage.prototype.drawEyes = function(t){
   }
   [-1, 1].forEach(function(side){
     var ex = side * gap;
-    /* brow sits close to the eye, only where the character has one */
+    if (cfg.eye === "carnage"){
+      /* black symbiote vein cracks radiating from the eye corners
+         across the red face, each tapering and branching */
+      ctx.save();
+      ctx.strokeStyle = "rgba(18,2,4,.88)"; ctx.lineCap = "round";
+      var veins = [
+        [0.44, -0.34, 0.72, -0.62, 0.92, -0.58, 3.2],
+        [0.48, -0.08, 0.78, -0.16, 0.98, -0.30, 2.4],
+        [-0.44, 0.30, -0.56, 0.46, -0.58, 0.64, 2.2],
+        [0.30, 0.38, 0.52, 0.60, 0.74, 0.62, 2.0]
+      ];
+      veins.forEach(function(v){
+        ctx.lineWidth = v[6];
+        ctx.beginPath();
+        ctx.moveTo(ex + side * ew * v[0], eh * v[1]);
+        ctx.quadraticCurveTo(ex + side * ew * v[2], eh * v[3], ex + side * ew * v[4], eh * v[5]);
+        ctx.stroke();
+        ctx.lineWidth = v[6] * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(ex + side * ew * v[2], eh * v[3]);
+        ctx.lineTo(ex + side * ew * (v[2] + 0.10), eh * (v[3] - 0.20));
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+    /* brow sits close to the eye, only where the character has one
+       (currently none of them do) */
     if (cfg.browStyle !== "none"){
       var browY = -eh/2 - 5;
       var outerX = ex + side * ew * 0.40, innerX = ex - side * ew * 0.40;
@@ -2574,18 +3042,61 @@ Stage.prototype.drawEyes = function(t){
     ctx.save();
     ctx.translate(ex, 0);
     ctx.scale(side * self.eyeWide, Math.max(.07, self.eyeOpen) * self.eyeWide);
-    var px = side * self.lookX * 7, py = self.lookY * 4.8;
+    var px = side * self.lookX * (cfg.eye === "carnage" ? 9 : 7), py = self.lookY * (cfg.eye === "carnage" ? 5.4 : 4.8);
     self.eyePath(ew, eh);
     var fillGrad = ctx.createLinearGradient(0, -eh/2, 0, eh/2);
-    if (cfg.eye === "symbiote"){ fillGrad.addColorStop(0, "#33363f"); fillGrad.addColorStop(0.45, "#101116"); fillGrad.addColorStop(1, "#050607"); }
+    if (cfg.eye === "carnage"){ fillGrad.addColorStop(0, "#ffffff"); fillGrad.addColorStop(0.55, "#fff1f1"); fillGrad.addColorStop(1, "#f0b8b8"); }
+    else if (cfg.eye === "symbiote"){ fillGrad.addColorStop(0, "#33363f"); fillGrad.addColorStop(0.45, "#101116"); fillGrad.addColorStop(1, "#050607"); }
     else if (cfg.eye === "lens"){ fillGrad.addColorStop(0, "#ffffff"); fillGrad.addColorStop(0.7, "#eef4ff"); fillGrad.addColorStop(1, "#c9dcf7"); }
     else if (cfg.eye === "glow"){ fillGrad.addColorStop(0, "#0b4266"); fillGrad.addColorStop(1, "#041c2e"); }
     else { fillGrad.addColorStop(0, cfg.sclera); fillGrad.addColorStop(1, "#dde3f0"); }
     if (cfg.eye === "glow"){ ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 16; }
+    else if (cfg.eye === "carnage"){ ctx.shadowColor = "rgba(229,56,59,.55)"; ctx.shadowBlur = 13; }
     ctx.fillStyle = fillGrad; ctx.fill();
     ctx.shadowBlur = 0;
     ctx.save(); ctx.clip();
-    if (cfg.eye === "symbiote"){
+    if (cfg.eye === "carnage"){
+      /* bloodshot veins creeping in from the corners */
+      ctx.strokeStyle = "rgba(179,15,26,.5)"; ctx.lineCap = "round";
+      [[-0.48,0.26,-0.30,0.10,-0.16,0.16,1.5],[-0.42,-0.18,-0.28,-0.08,-0.18,-0.16,1.2],
+       [0.46,-0.30,0.32,-0.14,0.20,-0.18,1.4],[0.40,0.22,0.28,0.12,0.18,0.18,1.2],
+       [-0.20,0.46,-0.12,0.32,-0.04,0.26,1.1]].forEach(function(v){
+        ctx.lineWidth = v[6];
+        ctx.beginPath();
+        ctx.moveTo(ew * v[0], eh * v[1]);
+        ctx.quadraticCurveTo(ew * v[2], eh * v[3], ew * v[4], eh * v[5]);
+        ctx.stroke();
+      });
+      /* glowing red iris with a black slit pupil that tracks you;
+         the slit narrows as your cursor nears or presses */
+      var irisR2 = 10.5 * self.pupilScale;
+      var irisGrad3 = ctx.createRadialGradient(px, py, 1, px, py, irisR2);
+      irisGrad3.addColorStop(0, "#ff5a4d");
+      irisGrad3.addColorStop(0.45, "#e5383b");
+      irisGrad3.addColorStop(0.85, "#8f0d16");
+      irisGrad3.addColorStop(1, "rgba(77,5,9,0)");
+      ctx.shadowColor = "rgba(229,56,59,.8)"; ctx.shadowBlur = 10;
+      ctx.fillStyle = irisGrad3;
+      ctx.beginPath(); ctx.arc(px, py, irisR2, 0, 6.29); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#0d0103";
+      ctx.beginPath();
+      ctx.ellipse(px, py, Math.max(1.5, 3.4 - 1.5 * (self.pupilScale - 1)), 8.6 * self.pupilScale, 0, 0, 6.29);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(px - 3.4, py - 4.2, 2.1, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = .7;
+      ctx.beginPath(); ctx.arc(px + 3.6, py + 4.6, 1.1, 0, 6.29); ctx.fill();
+      ctx.globalAlpha = 1;
+      /* wet glossy streak along the top of the eye */
+      ctx.save(); ctx.translate(-ew*0.10, -eh*0.26); ctx.rotate(-0.34);
+      ctx.fillStyle = "rgba(255,255,255,.9)";
+      ctx.beginPath(); ctx.ellipse(0, 0, ew*0.20, eh*0.09, 0, 0, 6.29); ctx.fill();
+      ctx.restore();
+      /* red rim light pooling along the torn bottom edge */
+      ctx.fillStyle = "rgba(229,56,59,.28)";
+      ctx.beginPath(); ctx.ellipse(ew*0.02, eh*0.52, ew*0.42, eh*0.20, 0, 0, 6.29); ctx.fill();
+    } else if (cfg.eye === "symbiote"){
       /* glossy streak + a small white pupil that tracks you */
       ctx.save(); ctx.translate(ew*0.04, -eh*0.20); ctx.rotate(-0.42);
       ctx.fillStyle = "rgba(255,255,255,.92)";
@@ -2644,8 +3155,8 @@ Stage.prototype.drawEyes = function(t){
     ctx.restore();
     self.eyePath(ew, eh);
     ctx.strokeStyle = cfg.outline;
-    ctx.lineWidth = cfg.eye === "lens" ? 5.6 : cfg.eye === "glow" ? 2.6 : cfg.eye === "symbiote" ? 2.4 : 3;
-    ctx.lineJoin = "round";
+    ctx.lineWidth = cfg.eye === "lens" ? 5.6 : cfg.eye === "carnage" ? 4.4 : cfg.eye === "glow" ? 2.6 : cfg.eye === "symbiote" ? 2.4 : 3;
+    ctx.lineJoin = cfg.eye === "carnage" ? "miter" : "round"; /* keep Carnage's spikes sharp */
     ctx.stroke();
     if (cfg.eye === "almond" || cfg.eye === "round"){
       /* little outer lash flick */
@@ -2665,6 +3176,24 @@ Stage.prototype.draw = function(t){
   ctx.clearRect(0, 0, this.w, this.h);
   var self = this;
 
+  /* 3D ground shadow, then the back half of the orbit, masked out
+     where the pill and its extruded wall sit so the elements pass
+     truly behind the button */
+  this.drawGroundShadow();
+  this.drawOrbiters(t, false);
+  if (this.visible){
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.translate(c.x, c.y);
+    ctx.rotate(this.rot * Math.PI / 180);
+    ctx.scale(this.scaleX, this.scaleY);
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-this.bw/2, -this.bh/2, this.bw, this.bh + 13, this.bh/2);
+    else ctx.rect(-this.bw/2, -this.bh/2, this.bw, this.bh + 13);
+    ctx.fill();
+    ctx.restore();
+  }
+
   /* lingering splats */
   this.splats.forEach(function(sp){
     var fade = 1 - sp.t/sp.max;
@@ -2680,6 +3209,11 @@ Stage.prototype.draw = function(t){
     }
     ctx.closePath(); ctx.fill();
     ctx.shadowBlur = 0;
+    /* glossy dome highlight, so the splat sits up in 3D */
+    ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.beginPath();
+    ctx.ellipse(sp.x - sp.r * 0.32, sp.y - sp.r * 0.3, sp.r * 0.3, sp.r * 0.16, -0.5, 0, 6.29);
+    ctx.fill();
     for (var j = 0; j < 7; j++){
       var a3 = sp.seed + j*1.7;
       ctx.beginPath();
@@ -2723,6 +3257,7 @@ Stage.prototype.draw = function(t){
       ctx.globalAlpha *= clamp(proj, 0.45, 1.1);
     }
     ctx.translate(px, py);
+    if (p.z !== undefined) ctx.scale(proj, proj); /* depth scales the whole bit */
     if (p.shape === "spark"){
       ctx.rotate(Math.atan2(p.vy, p.vx));
       ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.lineCap = "round";
@@ -2791,14 +3326,14 @@ Stage.prototype.draw = function(t){
       /* glossy 3D water droplet: sphere shading, bright highlight,
          stretched a little along its flight */
       var dsp = Math.hypot(p.vx, p.vy);
-      var dr = p.size * proj;
+      var dr = p.size; /* depth scale already applied */
       ctx.rotate(Math.atan2(p.vy, p.vx));
       var dgrad = ctx.createRadialGradient(-dr * .38, -dr * .42, dr * .12, 0, 0, dr * 1.25);
       dgrad.addColorStop(0, "#ffffff");
       dgrad.addColorStop(0.32, p.color);
       dgrad.addColorStop(1, "#0369a1");
       ctx.fillStyle = dgrad;
-      ctx.shadowColor = "rgba(14,165,233,.55)"; ctx.shadowBlur = 6 * proj;
+      ctx.shadowColor = "rgba(14,165,233,.55)"; ctx.shadowBlur = 6;
       ctx.beginPath();
       ctx.ellipse(0, 0, dr * (1 + Math.min(0.85, dsp / 420)), dr * 0.88, 0, 0, 6.29);
       ctx.fill();
@@ -2810,7 +3345,7 @@ Stage.prototype.draw = function(t){
     } else if (p.shape === "mist"){
       ctx.globalAlpha *= 0.4;
       ctx.fillStyle = "#e0f2fe";
-      ctx.beginPath(); ctx.arc(0, 0, p.size * proj * (1.6 - f * 0.6), 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, p.size * (1.6 - f * 0.6), 0, 6.29); ctx.fill();
     } else { /* drop / blob / inkdrop: stretched along flight */
       var sp = Math.hypot(p.vx, p.vy);
       ctx.rotate(Math.atan2(p.vy, p.vx));
@@ -2828,6 +3363,7 @@ Stage.prototype.draw = function(t){
     ctx.restore();
   });
 
+  this.drawOrbiters(t, true); /* front half of the orbit, over the face */
   this.drawEyes(t);
 
   /* cursor animation on top, one ring per pointer (multi-touch) */
@@ -2872,15 +3408,16 @@ function standaloneHTML(def){
     "h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.02em;margin:0 0 6px;text-align:center}",
     ".hint{margin:0 0 18px;text-align:center;color:var(--muted);font-weight:600;font-size:14.5px}",
     ".card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(24,26,44,.16)}",
-    ".stage{position:relative;height:min(500px,72vh);overflow:hidden;touch-action:pan-y;cursor:none;background:radial-gradient(480px 260px at 50% 42%,var(--tint) 0%,transparent 68%),radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:auto,22px 22px}",
+    ".stage{position:relative;height:min(500px,72vh);overflow:hidden;touch-action:pan-y;cursor:none;perspective:800px;perspective-origin:50% 40%;background:radial-gradient(480px 260px at 50% 42%,var(--tint) 0%,transparent 68%),radial-gradient(var(--dot) 1.1px,transparent 1.2px);background-size:auto,22px 22px}",
     ".stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}",
     ".status{position:absolute;left:14px;bottom:12px;z-index:4;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:calc(100% - 28px);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}",
-    ".btn{position:absolute;left:50%;top:44%;z-index:2;width:min(340px,82%);height:92px;border:0;border-radius:999px;cursor:none;transform:translate(-50%,-50%);font:inherit;font-weight:900;font-size:17px;letter-spacing:.18em;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:hidden;will-change:transform}",
-    ".btn::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}",
-    ".btn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 65%);opacity:var(--shine,0)}",
-    ".btn .label{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;padding-left:.18em}",
+    ".btn{position:absolute;left:50%;top:44%;z-index:2;width:min(340px,82%);height:92px;border:0;border-radius:999px;cursor:none;transform:translate(-50%,-50%);font:inherit;font-weight:900;font-size:17px;letter-spacing:.18em;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow:visible;transform-style:preserve-3d;will-change:transform}",
+    ".btn::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(2px)}",
+    ".btn::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 65%);opacity:var(--shine,0);transform:translateZ(8px)}",
+    ".btn .label{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center;padding-left:.18em;transform:translateZ(18px);text-shadow:0 1px 0 var(--labelsh,rgba(0,0,0,.32)),0 2px 0 var(--labelsh,rgba(0,0,0,.32)),0 3px 0 var(--labelsh,rgba(0,0,0,.32)),0 6px 10px rgba(0,0,0,.30)}",
     ".btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}",
+    ".card .stage .btn{box-shadow:0 calc(var(--dy,2.2px)*1) 0 var(--depth,#333),0 calc(var(--dy,2.2px)*2) 0 var(--depth,#333),0 calc(var(--dy,2.2px)*3) 0 var(--depth-dark,#111),0 calc(var(--dy,2.2px)*4) 0 var(--depth-dark,#111),0 calc(var(--dy,2.2px)*5) 0 var(--depth-dark,#111),0 30px 42px var(--glow,rgba(0,0,0,.4)),inset 0 0 0 2px var(--ring,transparent),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -12px 20px var(--inset,rgba(0,0,0,.38))}",
     "@media (prefers-reduced-motion:reduce){.btn::before{animation:none}}"
   ].join("\n");
   var script = [
@@ -2913,9 +3450,9 @@ function standaloneHTML(def){
     '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">\n' +
     "<style>\n" + baseCSS + "\n" + typeCSS(def.type) + "\n</style>\n</head>\n<body>\n<main>\n" +
     "<h1>" + def.name + " Button</h1>\n" +
-    '<p class="hint">Grab, drag, tap.</p>\n' +
+    '<p class="hint">' + (CFG[def.type].orb ? 'Grab, drag, tap — watch its 3D elements orbit.' : 'Grab, drag, tap — it tilts and pops in 3D.') + '</p>\n' +
     '<article class="card">\n<div class="stage">\n<canvas aria-hidden="true"></canvas>\n' +
-    '<button class="btn" type="button" aria-label="' + def.name + ' button. Its eyes follow your cursor' + (CFG[def.type].tentacle ? ' and its tentacles reach for it' : '') + (def.type === "spidey" ? ' and its web net shoots to it and every touch gives a web ring, with no splash' : '') + (def.type === "electric" ? ' and electric waves reach for it' : '') + (def.type === "water" ? ' and little fish swim inside it and gather to your cursor' : '') + (def.type === "spidey" ? '. Press for a web ring, drag to stretch.' : '. Press to splash, drag to stretch.') + '">' +
+    '<button class="btn" type="button" aria-label="' + def.name + (CFG[def.type].orb ? ' button with 3D elements orbiting it.' : ' button with 3D depth.') + ' Its eyes follow your cursor' + (CFG[def.type].tentacle ? ' and its tentacles reach for it' : '') + (def.type === "spidey" ? ' and its web net shoots to it and every touch gives a web ring, with no splash' : '') + (def.type === "electric" ? ' and electric waves reach for it' : '') + (def.type === "water" ? ' and little fish swim inside it and gather to your cursor' : '') + (def.type === "spidey" ? '. Press for a web ring, drag to stretch.' : '. Press to splash, drag to stretch.') + '">' +
     '<span class="label">' + def.label + "</span></button>\n" +
     '<div class="status"><i></i><span>' + def.idle + "</span></div>\n</div>\n</article>\n</main>\n" +
     "<script>\n" + script + "\n<\/script>\n</body>\n</html>\n";
@@ -2951,7 +3488,7 @@ document.querySelectorAll("[data-code]").forEach(function(btn){
 var previewEl = document.getElementById("preview");
 var previewMount = document.getElementById("previewMount");
 var previewStage = null, previewReturnFocus = null;
-function previewHint(def){ return "Grab, drag, tap."; }
+function previewHint(def){ return CFG[def.type].orb ? "Grab, drag, tap — watch its 3D elements orbit." : "Grab, drag, tap — it tilts and pops in 3D."; }
 function openPreview(def, trigger){
   closePreview(true);
   previewReturnFocus = trigger || null;
@@ -2960,7 +3497,7 @@ function openPreview(def, trigger){
   previewMount.innerHTML =
     '<article class="card preview-card t-' + def.type + '">' +
       '<div class="stage"><canvas aria-hidden="true"></canvas>' +
-      '<button class="btn" type="button" aria-label="' + def.name + ' button, fullscreen preview. Press, drag and tap to play with it.">' +
+      '<button class="btn" type="button" aria-label="' + def.name + (CFG[def.type].orb ? ' button with 3D elements orbiting it' : ' button with 3D depth') + ', fullscreen preview. Press, drag and tap to play with it.">' +
       '<span class="label">' + def.label + '</span></button>' +
       '<div class="status"><i></i><span>' + def.idle + '</span></div></div></article>';
   var clone = { type:def.type, name:def.name, label:def.label, tag:def.tag, blurb:def.blurb,
